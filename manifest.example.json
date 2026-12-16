@@ -1,0 +1,11 @@
+{
+  "images": [
+    {
+      "path": "images/example.png",
+      "character": "character-a",
+      "pose": "01",
+      "variant": "1",
+      "version": "0001"
+    }
+  ]
+}

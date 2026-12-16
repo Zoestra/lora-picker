@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>LoRA Picker</title>
+<script src="/static/theme.js"></script>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◆</span>
+      <div class="brand-copy">
+        <h1>LORA PICKER</h1>
+        <p id="subtitle">pose matrix · loading</p>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <label class="field">
+        <span>CHARACTER</span>
+        <select id="character-select" aria-label="Character"></select>
+      </label>
+
+      <label class="field theme-field">
+        <span>THEME</span>
+        <select id="theme-select" aria-label="Interface theme" title="Interface theme">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+          <option value="daemon">Daemon</option>
+        </select>
+      </label>
+
+      <div class="stat-cluster" aria-label="Filter by totals">
+        <button type="button" class="stat" data-stat-filter="keep" title="Filter accepted shots (final); click again to clear" aria-pressed="false">
+          <b id="stat-kept">0</b><span>ACCEPTED</span>
+        </button>
+        <button type="button" class="stat" data-stat-filter="candidate" title="Filter candidate shots (second round); click again to clear" aria-pressed="false">
+          <b id="stat-candidate">0</b><span>CANDIDATE</span>
+        </button>
+        <button type="button" class="stat" data-stat-filter="fix" title="Filter Fix shots; click again to clear" aria-pressed="false">
+          <b id="stat-fix">0</b><span>FIX</span>
+        </button>
+        <button type="button" class="stat" data-stat-filter="blooper" title="Filter bloopers; click again to clear" aria-pressed="false">
+          <b id="stat-bloopers">0</b><span>BLOOPERS</span>
+        </button>
+        <button type="button" class="stat" data-stat-filter="undecided" title="Filter undecided shots; click again to clear" aria-pressed="false">
+          <b id="stat-undecided">0</b><span>UNDECIDED</span>
+        </button>
+        <button type="button" class="stat" data-stat-filter="reject" title="Filter rejected shots; click again to clear" aria-pressed="false">
+          <b id="stat-rejected">0</b><span>REJECTED</span>
+        </button>
+        <button type="button" class="stat" data-stat-filter="all" title="Show all shots (rejected visibility follows SHOW REJECTED)" aria-pressed="false">
+          <b id="stat-total">0</b><span>TOTAL</span>
+        </button>
+      </div>
+
+      <label class="range-field" title="Thumbnail / leaf size">
+        <span>LEAF</span>
+        <input id="density" type="range" min="160" max="320" step="10" value="210" aria-label="Leaf thumbnail size">
+      </label>
+
+      <div class="tool-buttons">
+        <button id="refresh" class="btn" type="button" title="Rescan source folders">REFRESH</button>
+        <button id="export" class="btn" type="button" title="Download accepted image paths">EXPORT ACCEPTED</button>
+        <button id="mask-editor-open" class="btn" type="button" title="Draw repair masks for Fix shots">MASK EDITOR</button>
+        <button id="help" class="btn btn-icon" type="button" title="Help and shortcuts" aria-label="Help">?</button>
+      </div>
+    </div>
+    <div id="variant-tabs" class="variant-tabs" hidden>
+      <span class="variant-tabs-label">VARIANTS</span>
+      <div id="variant-tab-list" class="variant-tab-list"></div>
+      <button id="variant-reset" class="variant-reset" type="button"
+              title="Restore all leaf widths and expand collapsed variants">RESET LEAVES</button>
+      <span class="variant-tabs-hint">CLICK TABS TO SHOW / HIDE VARIANTS</span>
+    </div>
+    <div class="progress-track" aria-hidden="true"><div id="progress-kept" class="progress-kept"></div></div>
+  </header>
+
+  <div id="warning-banner" class="warning-banner" hidden>
+    <button id="warning-toggle" class="warning-toggle" type="button" aria-expanded="false">
+      <span class="warning-mark">!</span>
+      <span id="warning-summary">Scanner warnings</span>
+      <span class="warning-caret">▾</span>
+    </button>
+    <div id="warning-body" class="warning-body" hidden></div>
+  </div>
+
+  <nav class="filterbar" aria-label="Decision filter">
+    <div class="filters" role="group" aria-label="Show images">
+      <button type="button" class="filter is-active" data-filter="all">ALL <span id="filter-all-count">0</span></button>
+      <button type="button" class="filter" data-filter="undecided">UNDECIDED <span id="filter-undecided-count">0</span></button>
+      <button type="button" class="filter" data-filter="keep">ACCEPTED <span id="filter-keep-count">0</span></button>
+      <button type="button" class="filter" data-filter="candidate">CANDIDATE <span id="filter-candidate-count">0</span></button>
+      <button type="button" class="filter" data-filter="fix">FIX <span id="filter-fix-count">0</span></button>
+      <button type="button" class="filter" data-filter="blooper">BLOOPER <span id="filter-blooper-count">0</span></button>
+      <button type="button" class="filter" data-filter="reject">REJECTED <span id="filter-reject-count">0</span></button>
+      <button type="button" id="show-rejected" class="filter-toggle" aria-pressed="false"
+              title="Show rejected cards in the All view">SHOW REJECTED <span id="show-rejected-count">0</span></button>
+    </div>
+    <div class="filter-right">
+      <span id="scan-state" class="scan-state">CONNECTING…</span>
+      <span class="hint">RIGHT-CLICK A SHOT → ACCEPT / CANDIDATE / FIX / BLOOPER / REJECT</span>
+    </div>
+  </nav>
+
+  <main id="grid" class="grid" aria-live="polite"></main>
+
+  <footer class="footer">
+    <span>LORA PICKER <span id="footer-version" class="dim">v0.7.0</span></span>
+    <span id="footer-config" class="dim"></span>
+    <span class="dim">shift+wheel → versions · drag a bar to move that boundary · click tabs → show/hide</span>
+  </footer>
+</div>
+
+<dialog id="help-dialog" class="panel-dialog">
+  <div class="dialog-head">
+    <h2>CONTROLS <span class="dim">//</span> DATA</h2>
+    <button type="button" class="btn btn-icon" id="help-close" aria-label="Close help">✕</button>
+  </div>
+  <div class="dialog-body">
+    <div class="help-grid">
+      <section>
+        <h3>KEYBOARD</h3>
+        <dl class="keys">
+          <dt>Wheel / trackpad</dt><dd>zoom the large view; shift+wheel or a horizontal trackpad gesture scrolls a strip</dd>
+          <dt>Drag</dt><dd>pan the large view</dd>
+          <dt>Double-click</dt><dd>toggle fit / 2.5×</dd>
+          <dt>← / →</dt><dd>previous / next shot in this pose</dd>
+          <dt>A / C / F / B / R / X</dt><dd>accept (final) / candidate (second round) / fix / blooper / reject / clear</dd>
+          <dt>Click top totals</dt><dd>filter accepted / candidate / fix / bloopers / undecided / rejected / all from the pinned header; click the active box again to clear</dd>
+          <dt>Click variant tab</dt><dd>toggle that leaf on/off; keep any subset visible. A tab glows when every pose has an accepted shot for that variant.</dd>
+          <dt>Double-click leaf bar</dt><dd>minimize the leaf to its vertical name bar; double-click again to restore</dd>
+          <dt>Drag leaf bar</dt><dd>move that boundary so the bar follows the pointer; when the leaf closes to its title bar, keep dragging to push the next boundary and narrow that neighbor too. The leftmost bar is the outer edge.</dd>
+          <dt>Hover + A / C / F / B / R / X</dt><dd>accept / candidate / fix / blooper / reject / clear the hovered shot without opening it</dd>
+          <dt>Ctrl+Z (outside the mask editor)</dt><dd>undo the last decision for the current character and restore the shot's previous status; it reopens in the large view. In the mask editor, Ctrl+Z undoes mask strokes instead.</dd>
+          <dt>Mask editor</dt><dd><span class="mono">MASK EDITOR</span>, right-click → Draw repair mask, or <span class="mono">DRAW MASK</span> in the large view. Each configured fix category is a different color; its key selects that brush, and each category remembers its own brush size. Drag to paint, E erases, slider or [ ] changes size, Ctrl+Z / Ctrl+Shift+Z undo/redo, wheel zooms. Hold <span class="mono">Space</span> to enter pan mode and drag (right/middle-drag also pans), 0 fits, ←/→ moves between Fix shots, Ctrl+S saves. Masks auto-save and export to the configured mask folder.</dd>
+          <dt>Drag a shot</dt><dd>drop it on another leaf to move it to that category</dd>
+          <dt>Reference tab</dt><dd>slide open the master-reference drawer on the main board, in the large view, or while painting masks; it follows the last hovered card or current Fix shot</dd>
+          <dt>Shift + ← / →</dt><dd>cycle candidate / accepted previews in the reference panel (all views)</dd>
+          <dt>SHOW REJECTED</dt><dd>hide or reveal rejected cards; the Rejected filter turns it on automatically</dd>
+          <dt>+ / − / 0</dt><dd>zoom in / out / fit</dd>
+          <dt>Esc</dt><dd>close menu or large view</dd>
+        </dl>
+      </section>
+      <section>
+        <h3>DECISIONS</h3>
+        <p>Right-click any shot (or hover it and press <span class="mono">A</span>/<span class="mono">C</span>/<span class="mono">F</span>/<span class="mono">B</span>/<span class="mono">R</span>/<span class="mono">X</span>) to mark it. <b class="keep-text">Accept</b> is the final "use this one" flag; <b class="candidate-text">Candidate</b> means it moves on to the second round; <b class="fix-text">Fix</b> means it needs repair. Drag a shot onto another leaf to re-categorize it; right-click a moved shot and choose <b>Reset original category</b> to undo. Decisions, mask strokes, and placements are stored locally in <span class="mono" id="help-data-dir">data/decisions.db</span>.</p>
+        <p><b class="keep-text">Green</b> borders are accepted, <b class="candidate-text">purple</b> are candidates, <b class="fix-text">orange</b> are fixes, <b class="blooper-text">yellow</b> are bloopers, and <b class="reject-text">red</b> are rejected. Cards sort <b class="keep-text">accepted</b> → <b class="candidate-text">candidates</b> → <b class="fix-text">fixes</b> → <b class="blooper-text">bloopers</b> → <b>undecided</b> → <b class="reject-text">rejected</b>. A Fix shot leaves the Undecided queue as soon as it is marked Fix; masks are painted later in a separate step. Rejected shots are hidden in the All view until <b>SHOW REJECTED</b>; they are never deleted. Which fix categories a shot has is derived from the mask layers it contains; a <span class="mono">▧</span> on a card means a mask is saved.</p>
+        <p><button type="button" class="link-button" id="help-reset-layout">Reset leaf widths and expand collapsed leaves</button></p>
+      </section>
+    </div>
+
+    <section class="help-data">
+      <h3>THIS LIBRARY</h3>
+      <div id="help-config" class="config-block mono"></div>
+      <div id="help-sources" class="source-list"></div>
+      <div id="help-unmatched" class="unmatched-list" hidden></div>
+    </section>
+
+    <section class="help-data">
+      <h3>NAMING / FOLDERS</h3>
+      <p>All matching is config-driven. Edit <span class="mono" id="help-config-path">config.json</span> to add source roots, a filename regex with <span class="mono">(?P&lt;character&gt;…)</span>, <span class="mono">(?P&lt;pose&gt;…)</span>, <span class="mono">(?P&lt;variant&gt;…)</span>, <span class="mono">(?P&lt;version&gt;…)</span>, or create <span class="mono">manifest.json</span> with explicit entries. Poses are declared per character under <span class="mono">characters[].poses</span>; top-level <span class="mono">poses</span> is a fallback for characters that omit them. See <span class="mono">README.md</span> for the contract.</p>
+      <p class="dim">Master references come from a character's <span class="mono">references</span> list, a top-level <span class="mono">references</span> list, or <span class="mono">references/&lt;character&gt;/</span> under the config directory/source roots. REFRESH reloads <span class="mono">config.json</span> automatically if it changed and rescans. A changed host/port needs a restart. Check the mapping without the UI: <span class="mono">python3 app.py --scan</span></p>
+    </section>
+  </div>
+</dialog>
+
+<dialog id="lightbox" class="lightbox">
+  <div class="lb-shell">
+    <header class="lb-head">
+      <div class="lb-title">
+        <span id="lb-pose" class="lb-pose">POSE</span>
+        <span id="lb-variant" class="lb-variant">VARIANT</span>
+        <span id="lb-version" class="lb-version">v?</span>
+        <span id="lb-counter" class="lb-counter dim"></span>
+      </div>
+      <div class="lb-actions">
+        <button type="button" class="btn decision-btn keep-btn" id="lb-keep" title="Accept — final (A)">ACCEPT</button>
+        <button type="button" class="btn decision-btn candidate-btn" id="lb-candidate" title="Candidate — second round (C)">CANDIDATE</button>
+        <button type="button" class="btn decision-btn fix-btn" id="lb-fix" title="Fix — needs repair (F)">FIX</button>
+        <button type="button" class="btn decision-btn blooper-btn" id="lb-blooper" title="Blooper (B)">BLOOPER</button>
+        <button type="button" class="btn decision-btn reject-btn" id="lb-reject" title="Reject (R)">REJECT</button>
+        <button type="button" class="btn decision-btn clear-btn" id="lb-clear" title="Clear decision (X)">CLEAR</button>
+        <span class="lb-divider" aria-hidden="true"></span>
+        <button type="button" class="btn btn-icon" id="lb-zoom-out" title="Zoom out (−)" aria-label="Zoom out">−</button>
+        <span id="lb-zoom" class="lb-zoom mono">100%</span>
+        <button type="button" class="btn btn-icon" id="lb-zoom-in" title="Zoom in (+)" aria-label="Zoom in">+</button>
+        <button type="button" class="btn" id="lb-fit" title="Fit (0)">FIT</button>
+        <span class="lb-divider" aria-hidden="true"></span>
+        <button type="button" class="btn btn-icon" id="lb-prev" title="Previous shot (←)" aria-label="Previous shot">‹</button>
+        <button type="button" class="btn btn-icon" id="lb-next" title="Next shot (→)" aria-label="Next shot">›</button>
+        <button type="button" class="btn btn-icon close-btn" id="lb-close" title="Close (Esc)" aria-label="Close">✕</button>
+      </div>
+    </header>
+
+    <div id="lb-stage" class="lb-stage">
+      <div id="lb-viewport" class="lb-viewport">
+        <div id="lb-loading" class="lb-loading" hidden>DECODING…</div>
+        <img id="lb-image" class="lb-image" alt="" draggable="false">
+        <div class="lb-hint">drag pan · wheel zoom · A accept · C candidate · F fix · X clear · ←/→ browse</div>
+      </div>
+
+      <button id="lb-ref-tab" class="lb-ref-tab" type="button"
+              aria-controls="lb-ref-panel" aria-expanded="false"
+              title="Show / hide the master reference">
+        <span class="lb-ref-tab-glyph">▸</span><span>REFERENCE</span>
+      </button>
+
+      <aside id="lb-ref-panel" class="lb-ref-panel" aria-label="Master reference" hidden>
+        <div id="lb-ref-grip" class="ref-grip" role="separator" aria-orientation="vertical"
+             aria-label="Resize master reference panel"
+             title="Drag to resize · double-click to reset"></div>
+        <header class="ref-head">
+          <span>MASTER REFERENCE</span>
+          <span id="lb-ref-mode" class="ref-mode">MASTER</span>
+          <button type="button" class="btn btn-icon" id="lb-ref-close" aria-label="Close reference">✕</button>
+        </header>
+        <div id="lb-ref-thumbs" class="ref-thumbs"></div>
+        <div class="ref-main">
+          <div id="lb-ref-empty" class="ref-empty" hidden>
+            <b>NO MASTER REFERENCE</b>
+            <span>Add a <span class="mono">references</span> block to <span class="mono">config.json</span>, or drop images in <span class="mono">references/&lt;character&gt;/</span>.</span>
+          </div>
+          <img id="lb-ref-image" class="ref-image" alt="Master reference" draggable="false" hidden>
+        </div>
+        <section class="ref-accepted" aria-label="Candidates and accepted shots in this category">
+          <header class="ref-accepted-head">
+            <span>CANDIDATES + ACCEPTED</span>
+            <span id="lb-ref-accepted-count" class="dim">0</span>
+          </header>
+          <div id="lb-ref-accepted-thumbs" class="ref-accepted-thumbs"></div>
+          <div class="ref-accepted-nav">
+            <button type="button" class="btn btn-icon" id="lb-ref-accepted-prev"
+                    title="Previous candidate / accepted (Shift+←)" aria-label="Previous candidate or accepted">‹</button>
+            <span id="lb-ref-accepted-label">NO CANDIDATES OR ACCEPTED SHOTS</span>
+            <button type="button" class="btn btn-icon" id="lb-ref-accepted-next"
+                    title="Next candidate / accepted (Shift+→)" aria-label="Next candidate or accepted">›</button>
+          </div>
+        </section>
+        <footer class="ref-foot">
+          <span id="lb-ref-label"></span>
+          <span id="lb-ref-count" class="dim"></span>
+        </footer>
+      </aside>
+    </div>
+
+    <footer class="lb-foot">
+      <span id="lb-path" class="lb-path mono"></span>
+      <span class="lb-foot-actions">
+        <button type="button" class="link-button" id="lb-copy">COPY PATH</button>
+        <button type="button" class="link-button" id="lb-mask" title="Draw a repair mask for this shot">DRAW MASK</button>
+        <span id="lb-status" class="lb-status"></span>
+      </span>
+    </footer>
+  </div>
+</dialog>
+
+<dialog id="mask-editor" class="mask-editor">
+  <div class="me-shell">
+    <header class="me-head">
+      <div class="me-title">
+        <span class="me-eyebrow">FIX MASK</span>
+        <span id="me-pose" class="me-pose"></span>
+        <span id="me-variant" class="me-variant"></span>
+        <span id="me-version" class="me-version"></span>
+        <span id="me-counter" class="me-counter dim"></span>
+      </div>
+      <div class="me-actions">
+        <button type="button" class="btn btn-icon" id="me-prev" title="Previous Fix shot (←)" aria-label="Previous Fix shot">‹</button>
+        <button type="button" class="btn btn-icon" id="me-next" title="Next Fix shot (→)" aria-label="Next Fix shot">›</button>
+        <button type="button" class="btn" id="me-save" title="Save and export masks (Ctrl+S)">SAVE</button>
+        <button type="button" class="btn btn-icon close-btn" id="me-close" title="Close (Esc)" aria-label="Close mask editor">✕</button>
+      </div>
+    </header>
+
+    <div class="me-toolbar">
+      <div class="me-toolbar-group">
+        <span class="me-label">PROBLEM</span>
+        <div id="me-flags" class="me-flags" role="group" aria-label="Mask problem color"></div>
+      </div>
+      <div class="me-toolbar-group">
+        <button type="button" class="me-tool" id="me-eraser" title="Erase the active problem's mask (E)">ERASE</button>
+        <label class="me-brush" title="Brush size in image pixels ( [ / ] )">
+          <span>BRUSH</span>
+          <input id="me-brush" type="range" min="1" max="240" step="1" value="24" aria-label="Brush size">
+          <b id="me-brush-size">24</b>
+        </label>
+        <button type="button" class="me-tool" id="me-undo" title="Undo (Ctrl+Z)">UNDO</button>
+        <button type="button" class="me-tool" id="me-redo" title="Redo (Ctrl+Shift+Z)">REDO</button>
+        <button type="button" class="me-tool" id="me-fit" title="Fit image (0)">FIT</button>
+      </div>
+      <span id="me-status" class="me-status"></span>
+    </div>
+
+    <div id="me-main" class="me-main">
+      <div id="me-viewport" class="me-viewport">
+        <div id="me-empty" class="me-empty" hidden>
+          <div class="eyebrow">NO FIX SHOTS</div>
+          <h2>Mark some shots Fix first.</h2>
+          <p>Shots marked <b class="fix-text">Fix</b> appear here in board order, so you can paint the repair mask for each one.</p>
+        </div>
+        <div id="me-stage" class="me-stage" hidden>
+          <img id="me-image" class="me-image" alt="" draggable="false">
+          <div id="me-mask-layers" class="me-mask-layers"></div>
+          <div id="me-brush-cursor" class="me-brush-cursor" hidden></div>
+        </div>
+      </div>
+      <div id="ref-host-mask" class="ref-host-mask"></div>
+    </div>
+
+    <footer class="me-foot">
+      <span id="me-hint">drag paint · right/middle or space-drag pan · wheel zoom · E erase · Ctrl+Z undo · Ctrl+S save</span>
+      <span id="me-path" class="me-path mono"></span>
+    </footer>
+  </div>
+</dialog>
+
+<div id="ref-host-main" class="ref-host-main"></div>
+
+<div id="context-menu" class="context-menu" role="menu" hidden>
+  <button type="button" role="menuitem" data-action="keep"><span class="cm-key">A</span><span>Accept — final</span><span class="cm-swatch keep-swatch"></span></button>
+  <button type="button" role="menuitem" data-action="candidate"><span class="cm-key">C</span><span>Candidate — second round</span><span class="cm-swatch candidate-swatch"></span></button>
+  <button type="button" role="menuitem" data-action="fix"><span class="cm-key">F</span><span>Fix — needs repair</span><span class="cm-swatch fix-swatch"></span></button>
+  <button type="button" role="menuitem" data-action="blooper"><span class="cm-key">B</span><span>Blooper</span><span class="cm-swatch blooper-swatch"></span></button>
+  <button type="button" role="menuitem" data-action="reject"><span class="cm-key">R</span><span>Reject</span><span class="cm-swatch reject-swatch"></span></button>
+  <button type="button" role="menuitem" data-action="clear"><span class="cm-key">X</span><span>Clear decision</span><span class="cm-swatch"></span></button>
+  <button type="button" role="menuitem" data-action="reset-category"><span class="cm-key">↺</span><span>Reset original category</span><span></span></button>
+  <div class="cm-sep" role="separator"></div>
+  <button type="button" role="menuitem" data-action="open"><span class="cm-key">↵</span><span>Open large</span><span></span></button>
+  <button type="button" role="menuitem" data-action="mask"><span class="cm-key">✎</span><span>Draw repair mask</span><span></span></button>
+  <button type="button" role="menuitem" data-action="copy"><span class="cm-key">⌘</span><span>Copy path</span><span></span></button>
+</div>
+
+<div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+<script src="/static/app.js" defer></script>
+</body>
+</html>

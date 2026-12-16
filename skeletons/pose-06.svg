@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 300" width="220" height="300" role="img" aria-label="Pose 06">
+<g fill="none">
+<text x="210.0" y="54" text-anchor="end" font-family="monospace" font-size="62" font-weight="700" fill="#551c1b" opacity="0.85">06</text>
+<line x1="22" y1="274" x2="198" y2="274" stroke="#4a1a20" stroke-width="1.5" stroke-dasharray="3 7"/>
+<g stroke="#5df3fe" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<line x1="114.1" y1="73.0" x2="86.1" y2="83.0"/>
+<line x1="114.1" y1="73.0" x2="142.1" y2="83.0"/>
+<line x1="86.1" y1="83.0" x2="142.1" y2="83.0"/>
+<line x1="114.1" y1="73.0" x2="108.4" y2="163.0"/>
+<line x1="86.1" y1="83.0" x2="73.1" y2="127.1"/>
+<line x1="73.1" y1="127.1" x2="74.8" y2="170.1"/>
+<line x1="142.1" y1="83.0" x2="163.7" y2="123.6"/>
+<line x1="163.7" y1="123.6" x2="173.7" y2="165.4"/>
+<line x1="108.4" y1="163.0" x2="93.4" y2="163.0"/>
+<line x1="108.4" y1="163.0" x2="123.4" y2="163.0"/>
+<line x1="93.4" y1="163.0" x2="123.4" y2="163.0"/>
+<line x1="93.4" y1="163.0" x2="92.8" y2="219.0"/>
+<line x1="92.8" y1="219.0" x2="97.8" y2="273.8"/>
+<line x1="123.4" y1="163.0" x2="119.4" y2="218.9"/>
+<line x1="119.4" y1="218.9" x2="122.5" y2="273.8"/>
+</g>
+<g fill="#ff5147" stroke="#1a0a0d" stroke-width="1.5">
+<circle cx="86.1" cy="83.0" r="4.2"/>
+<circle cx="142.1" cy="83.0" r="4.2"/>
+<circle cx="73.1" cy="127.1" r="4.2"/>
+<circle cx="163.7" cy="123.6" r="4.2"/>
+<circle cx="74.8" cy="170.1" r="4.2"/>
+<circle cx="173.7" cy="165.4" r="4.2"/>
+<circle cx="93.4" cy="163.0" r="4.2"/>
+<circle cx="123.4" cy="163.0" r="4.2"/>
+<circle cx="92.8" cy="219.0" r="4.2"/>
+<circle cx="119.4" cy="218.9" r="4.2"/>
+<circle cx="97.8" cy="273.8" r="4.2"/>
+<circle cx="122.5" cy="273.8" r="4.2"/>
+</g>
+<circle cx="114.1" cy="54.0" r="14" stroke="#5df3fe" stroke-width="3"/>
+<circle cx="114.1" cy="54.0" r="3" fill="#ff5147" stroke="none"/>
+</g>
+<text x="110.0" y="290" text-anchor="middle" font-family="monospace" font-size="10" letter-spacing="1.5" fill="#a0abab">POSE 06</text>
+</svg>

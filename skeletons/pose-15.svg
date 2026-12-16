@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 300" width="220" height="300" role="img" aria-label="Pose 15">
+<g fill="none">
+<text x="210.0" y="54" text-anchor="end" font-family="monospace" font-size="62" font-weight="700" fill="#551c1b" opacity="0.85">15</text>
+<line x1="22" y1="274" x2="198" y2="274" stroke="#4a1a20" stroke-width="1.5" stroke-dasharray="3 7"/>
+<g stroke="#5df3fe" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<line x1="113.1" y1="73.0" x2="85.1" y2="83.0"/>
+<line x1="113.1" y1="73.0" x2="141.1" y2="83.0"/>
+<line x1="85.1" y1="83.0" x2="141.1" y2="83.0"/>
+<line x1="113.1" y1="73.0" x2="108.8" y2="163.0"/>
+<line x1="85.1" y1="83.0" x2="75.5" y2="128.0"/>
+<line x1="75.5" y1="128.0" x2="61.3" y2="168.6"/>
+<line x1="141.1" y1="83.0" x2="149.7" y2="128.2"/>
+<line x1="149.7" y1="128.2" x2="168.3" y2="166.9"/>
+<line x1="108.8" y1="163.0" x2="93.8" y2="163.0"/>
+<line x1="108.8" y1="163.0" x2="123.8" y2="163.0"/>
+<line x1="93.8" y1="163.0" x2="123.8" y2="163.0"/>
+<line x1="93.8" y1="163.0" x2="98.2" y2="218.8"/>
+<line x1="98.2" y1="218.8" x2="109.7" y2="272.6"/>
+<line x1="123.8" y1="163.0" x2="116.1" y2="218.5"/>
+<line x1="116.1" y1="218.5" x2="111.6" y2="273.3"/>
+</g>
+<g fill="#ff5147" stroke="#1a0a0d" stroke-width="1.5">
+<circle cx="85.1" cy="83.0" r="4.2"/>
+<circle cx="141.1" cy="83.0" r="4.2"/>
+<circle cx="75.5" cy="128.0" r="4.2"/>
+<circle cx="149.7" cy="128.2" r="4.2"/>
+<circle cx="61.3" cy="168.6" r="4.2"/>
+<circle cx="168.3" cy="166.9" r="4.2"/>
+<circle cx="93.8" cy="163.0" r="4.2"/>
+<circle cx="123.8" cy="163.0" r="4.2"/>
+<circle cx="98.2" cy="218.8" r="4.2"/>
+<circle cx="116.1" cy="218.5" r="4.2"/>
+<circle cx="109.7" cy="272.6" r="4.2"/>
+<circle cx="111.6" cy="273.3" r="4.2"/>
+</g>
+<circle cx="113.1" cy="54.0" r="14" stroke="#5df3fe" stroke-width="3"/>
+<circle cx="113.1" cy="54.0" r="3" fill="#ff5147" stroke="none"/>
+</g>
+<text x="110.0" y="290" text-anchor="middle" font-family="monospace" font-size="10" letter-spacing="1.5" fill="#a0abab">POSE 15</text>
+</svg>

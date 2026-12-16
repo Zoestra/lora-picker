@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#161f2d"/>
+    <stop offset="1" stop-color="#0a0e15"/>
+  </linearGradient>
+  <linearGradient id="pick" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#9bdaff"/>
+    <stop offset="1" stop-color="#5c93ed"/>
+  </linearGradient>
+  
+</defs>
+<rect x="4" y="4" width="248" height="248" rx="56" fill="url(#bg)" stroke="#6ea3ff" stroke-width="3"/>
+
+<path d="M 34 94 V 34 H 94" fill="none" stroke="#8bd3ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><path d="M 222 94 V 34 H 162" fill="none" stroke="#8bd3ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><path d="M 34 162 V 222 H 94" fill="none" stroke="#8bd3ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><path d="M 222 162 V 222 H 162" fill="none" stroke="#8bd3ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><rect x="62" y="56" width="132" height="144" rx="22" fill="url(#pick)" stroke="#b9e7ff" stroke-width="3"/><path d="M 109.52 126.89 L 122.83 139.83 L 148.33 111.74" fill="none" stroke="#08111f" stroke-width="13.31" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

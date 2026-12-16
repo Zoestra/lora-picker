@@ -1,0 +1,4 @@
+# Optional dependencies for the native desktop window (desktop.py).
+# The browser-only app needs only Pillow.
+Pillow>=10
+pywebview>=6.2,<7

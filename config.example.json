@@ -1,0 +1,155 @@
+{
+  "title": "LoRA Picker",
+  "host": "127.0.0.1",
+  "port": 38110,
+  "thumbnail_size": 512,
+  "thumbnail_quality": 82,
+  "max_files": 20000,
+  "default_character": "character-a",
+  "characters": [
+    {
+      "id": "character-a",
+      "label": "Character A",
+      "aliases": [
+        "char-a"
+      ],
+      "variants": [
+        {
+          "id": "1",
+          "label": "Variant A",
+          "aliases": [
+            "a"
+          ]
+        },
+        {
+          "id": "2",
+          "label": "Variant B",
+          "aliases": [
+            "b"
+          ]
+        },
+        {
+          "id": "3",
+          "label": "Variant C",
+          "aliases": [
+            "c"
+          ]
+        }
+      ],
+      "poses": [
+        {
+          "id": "01",
+          "label": "Pose 01",
+          "skeleton": "skeletons/pose-01.svg"
+        },
+        {
+          "id": "02",
+          "label": "Pose 02",
+          "skeleton": "skeletons/pose-02.svg"
+        },
+        {
+          "id": "03",
+          "label": "Pose 03",
+          "skeleton": "skeletons/pose-03.svg"
+        },
+        {
+          "id": "04",
+          "label": "Pose 04",
+          "skeleton": "skeletons/pose-04.svg"
+        },
+        {
+          "id": "05",
+          "label": "Pose 05",
+          "skeleton": "skeletons/pose-05.svg"
+        },
+        {
+          "id": "06",
+          "label": "Pose 06",
+          "skeleton": "skeletons/pose-06.svg"
+        },
+        {
+          "id": "07",
+          "label": "Pose 07",
+          "skeleton": "skeletons/pose-07.svg"
+        },
+        {
+          "id": "08",
+          "label": "Pose 08",
+          "skeleton": "skeletons/pose-08.svg"
+        },
+        {
+          "id": "09",
+          "label": "Pose 09",
+          "skeleton": "skeletons/pose-09.svg"
+        },
+        {
+          "id": "10",
+          "label": "Pose 10",
+          "skeleton": "skeletons/pose-10.svg"
+        },
+        {
+          "id": "11",
+          "label": "Pose 11",
+          "skeleton": "skeletons/pose-11.svg"
+        },
+        {
+          "id": "12",
+          "label": "Pose 12",
+          "skeleton": "skeletons/pose-12.svg"
+        },
+        {
+          "id": "13",
+          "label": "Pose 13",
+          "skeleton": "skeletons/pose-13.svg"
+        },
+        {
+          "id": "14",
+          "label": "Pose 14",
+          "skeleton": "skeletons/pose-14.svg"
+        },
+        {
+          "id": "15",
+          "label": "Pose 15",
+          "skeleton": "skeletons/pose-15.svg"
+        }
+      ]
+    }
+  ],
+  "fix_flags": [
+    {
+      "id": "face",
+      "label": "Bad face",
+      "key": "1",
+      "color": "#ff3b30"
+    },
+    {
+      "id": "hands",
+      "label": "Bad hands",
+      "key": "2",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "skintone",
+      "label": "Skintone",
+      "key": "3",
+      "color": "#f59e0b"
+    }
+  ],
+  "sources": [
+    {
+      "label": "LoRA prep output",
+      "root": "~/Pictures/lora-prep",
+      "target": "path",
+      "pattern": "(?i)(?:(?P<character>[^/]+?)[ /_-]+)?pose[ _-]?(?P<pose>\\d{1,3})(?:[ _-]+v(?:ar(?:iant)?)?[ _-]?(?P<variant>[a-z0-9]+))?(?:[ _-]+(?P<version>\\d+))?[^/]*\\.(?:png|jpe?g|webp|gif|bmp|tiff?)$",
+      "exclude": [
+        "**/tmp/**",
+        "**/*.tmp",
+        "**/*.part"
+      ]
+    }
+  ],
+  "manifest": "manifest.json",
+  "data_dir": "data",
+  "cache_dir": "cache/thumbs",
+  "mask_export_dir": "masks"
+}

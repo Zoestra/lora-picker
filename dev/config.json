@@ -1,0 +1,238 @@
+{
+  "title": "LoRA Picker sandbox (synthetic)",
+  "host": "127.0.0.1",
+  "port": 38120,
+  "thumbnail_size": 512,
+  "default_character": "character-a",
+  "characters": [
+    {
+      "id": "character-a",
+      "label": "Character A (demo)",
+      "aliases": [
+        "char-a"
+      ],
+      "variants": [
+        {
+          "id": "1",
+          "label": "Streetwear",
+          "aliases": [
+            "a"
+          ]
+        },
+        {
+          "id": "2",
+          "label": "Formal",
+          "aliases": [
+            "b"
+          ]
+        },
+        {
+          "id": "3",
+          "label": "Casual",
+          "aliases": [
+            "c"
+          ]
+        },
+        {
+          "id": "4",
+          "label": "Alternate",
+          "aliases": [
+            "d"
+          ]
+        }
+      ],
+      "poses": [
+        {
+          "id": "01",
+          "label": "Pose 01",
+          "skeleton": "../skeletons/pose-01.svg"
+        },
+        {
+          "id": "02",
+          "label": "Pose 02",
+          "skeleton": "../skeletons/pose-02.svg"
+        },
+        {
+          "id": "03",
+          "label": "Pose 03",
+          "skeleton": "../skeletons/pose-03.svg"
+        },
+        {
+          "id": "04",
+          "label": "Pose 04",
+          "skeleton": "../skeletons/pose-04.svg"
+        },
+        {
+          "id": "05",
+          "label": "Pose 05",
+          "skeleton": "../skeletons/pose-05.svg"
+        },
+        {
+          "id": "06",
+          "label": "Pose 06",
+          "skeleton": "../skeletons/pose-06.svg"
+        },
+        {
+          "id": "07",
+          "label": "Pose 07",
+          "skeleton": "../skeletons/pose-07.svg"
+        },
+        {
+          "id": "08",
+          "label": "Pose 08",
+          "skeleton": "../skeletons/pose-08.svg"
+        },
+        {
+          "id": "09",
+          "label": "Pose 09",
+          "skeleton": "../skeletons/pose-09.svg"
+        },
+        {
+          "id": "10",
+          "label": "Pose 10",
+          "skeleton": "../skeletons/pose-10.svg"
+        },
+        {
+          "id": "11",
+          "label": "Pose 11",
+          "skeleton": "../skeletons/pose-11.svg"
+        },
+        {
+          "id": "12",
+          "label": "Pose 12",
+          "skeleton": "../skeletons/pose-12.svg"
+        },
+        {
+          "id": "13",
+          "label": "Pose 13",
+          "skeleton": "../skeletons/pose-13.svg"
+        },
+        {
+          "id": "14",
+          "label": "Pose 14",
+          "skeleton": "../skeletons/pose-14.svg"
+        },
+        {
+          "id": "15",
+          "label": "Pose 15",
+          "skeleton": "../skeletons/pose-15.svg"
+        }
+      ],
+      "references": [
+        {
+          "path": "references/ref-front.png",
+          "label": "Demo front",
+          "variants": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "path": "references/ref-side.png",
+          "label": "Demo side",
+          "variants": [
+            "3",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "character-b",
+      "label": "Character B (demo)",
+      "aliases": [
+        "char-b"
+      ],
+      "variants": [
+        {
+          "id": "1",
+          "label": "Armored",
+          "aliases": [
+            "a"
+          ]
+        },
+        {
+          "id": "2",
+          "label": "Unarmored",
+          "aliases": [
+            "b"
+          ]
+        },
+        {
+          "id": "3",
+          "label": "Travel",
+          "aliases": [
+            "c"
+          ]
+        },
+        {
+          "id": "4",
+          "label": "Alternate",
+          "aliases": [
+            "d"
+          ]
+        }
+      ],
+      "poses": [
+        {
+          "id": "01",
+          "label": "Pose 01",
+          "skeleton": "../skeletons/pose-01.svg"
+        },
+        {
+          "id": "02",
+          "label": "Pose 02",
+          "skeleton": "../skeletons/pose-02.svg"
+        },
+        {
+          "id": "03",
+          "label": "Pose 03",
+          "skeleton": "../skeletons/pose-03.svg"
+        },
+        {
+          "id": "04",
+          "label": "Pose 04",
+          "skeleton": "../skeletons/pose-04.svg"
+        },
+        {
+          "id": "05",
+          "label": "Pose 05",
+          "skeleton": "../skeletons/pose-05.svg"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Synthetic demo renders",
+      "root": "images",
+      "target": "path"
+    }
+  ],
+  "manifest": "manifest.json",
+  "data_dir": "data",
+  "cache_dir": "cache",
+  "max_files": 5000,
+  "thumbnail_quality": 82,
+  "mask_export_dir": "masks",
+  "fix_flags": [
+    {
+      "id": "face",
+      "label": "Bad face",
+      "key": "1",
+      "color": "#ff3b30"
+    },
+    {
+      "id": "hands",
+      "label": "Bad hands",
+      "key": "2",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "skintone",
+      "label": "Skintone",
+      "key": "3",
+      "color": "#f59e0b"
+    }
+  ]
+}

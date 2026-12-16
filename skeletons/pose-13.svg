@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 300" width="220" height="300" role="img" aria-label="Pose 13">
+<g fill="none">
+<text x="210.0" y="54" text-anchor="end" font-family="monospace" font-size="62" font-weight="700" fill="#551c1b" opacity="0.85">13</text>
+<line x1="22" y1="274" x2="198" y2="274" stroke="#4a1a20" stroke-width="1.5" stroke-dasharray="3 7"/>
+<g stroke="#5df3fe" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<line x1="116.4" y1="73.0" x2="88.4" y2="83.0"/>
+<line x1="116.4" y1="73.0" x2="144.4" y2="83.0"/>
+<line x1="88.4" y1="83.0" x2="144.4" y2="83.0"/>
+<line x1="116.4" y1="73.0" x2="107.4" y2="163.0"/>
+<line x1="88.4" y1="83.0" x2="58.5" y2="117.9"/>
+<line x1="58.5" y1="117.9" x2="45.2" y2="158.8"/>
+<line x1="144.4" y1="83.0" x2="171.8" y2="120.0"/>
+<line x1="171.8" y1="120.0" x2="189.3" y2="159.3"/>
+<line x1="107.4" y1="163.0" x2="92.4" y2="163.0"/>
+<line x1="107.4" y1="163.0" x2="122.4" y2="163.0"/>
+<line x1="92.4" y1="163.0" x2="122.4" y2="163.0"/>
+<line x1="92.4" y1="163.0" x2="110.6" y2="216.0"/>
+<line x1="110.6" y1="216.0" x2="124.0" y2="269.3"/>
+<line x1="122.4" y1="163.0" x2="113.1" y2="218.2"/>
+<line x1="113.1" y1="218.2" x2="110.6" y2="273.2"/>
+</g>
+<g fill="#ff5147" stroke="#1a0a0d" stroke-width="1.5">
+<circle cx="88.4" cy="83.0" r="4.2"/>
+<circle cx="144.4" cy="83.0" r="4.2"/>
+<circle cx="58.5" cy="117.9" r="4.2"/>
+<circle cx="171.8" cy="120.0" r="4.2"/>
+<circle cx="45.2" cy="158.8" r="4.2"/>
+<circle cx="189.3" cy="159.3" r="4.2"/>
+<circle cx="92.4" cy="163.0" r="4.2"/>
+<circle cx="122.4" cy="163.0" r="4.2"/>
+<circle cx="110.6" cy="216.0" r="4.2"/>
+<circle cx="113.1" cy="218.2" r="4.2"/>
+<circle cx="124.0" cy="269.3" r="4.2"/>
+<circle cx="110.6" cy="273.2" r="4.2"/>
+</g>
+<circle cx="116.4" cy="54.0" r="14" stroke="#5df3fe" stroke-width="3"/>
+<circle cx="116.4" cy="54.0" r="3" fill="#ff5147" stroke="none"/>
+</g>
+<text x="110.0" y="290" text-anchor="middle" font-family="monospace" font-size="10" letter-spacing="1.5" fill="#a0abab">POSE 13</text>
+</svg>

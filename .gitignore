@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Electron (future)
+node_modules/
+dist/
+out/
+build/
+release/
+
+# Local-only agent notes (never publish)
+/AGENTS.local.md
+
+# Local config and runtime data (never commit a real library config)
+/config.json
+/config.json.*
+/config.bak.json
+/config.example.backup.json
+manifest.json
+/data/*
+!/data/.gitkeep
+cache/
+masks/
+demo/
+tests/.tmp/
+*.log
+
+# Generated dev sandbox
+dev/images/
+dev/data/
+dev/cache/
+dev/references/
+dev/manifest.json
+dev/masks/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
